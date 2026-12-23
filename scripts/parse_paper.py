@@ -112,6 +112,20 @@ def extract_captions_from_text(text: str) -> list[dict[str, str]]:
     return captions[:60]
 
 
+def _import_pymupdf() -> Any:
+    try:
+        import pymupdf  # type: ignore
+
+        return pymupdf
+    except Exception:
+        try:
+            import fitz  # type: ignore
+
+            return fitz
+        except Exception:
+            return None
+
+
 def _extract_pymupdf_tables(doc: Any) -> list[dict[str, Any]]:
     """Extract caption-anchored PDF tables via Booktabs rules, falling back to clipped find_tables()."""
     tables: list[dict[str, Any]] = []
@@ -122,10 +136,7 @@ def _extract_pymupdf_tables(doc: Any) -> list[dict[str, Any]]:
     )
     footnote_start_re = re.compile(r"^(?:\*|†|‡|Note\s*[:.])", re.IGNORECASE)
 
-    try:
-        import fitz  # type: ignore
-    except ImportError:
-        fitz = None
+    fitz = _import_pymupdf()
 
     for pno, page in enumerate(doc, start=1):
         width = float(page.rect.width)
@@ -1341,11 +1352,8 @@ def parse_pdf(
     parse_errors: list[str] = []
     rendered_figures: list[dict[str, Any]] = []
 
-    # 1. Try PyMuPDF (fitz)
-    try:
-        import fitz  # type: ignore
-    except ImportError:
-        fitz = None
+    # 1. Try PyMuPDF
+    fitz = _import_pymupdf()
 
     if fitz is not None:
         try:

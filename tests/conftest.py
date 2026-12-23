@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Callable
 
 import docx
-import fitz
+import pymupdf as fitz
 import pytest
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent

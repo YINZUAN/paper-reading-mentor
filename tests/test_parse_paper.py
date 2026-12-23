@@ -141,7 +141,7 @@ def test_parse_scanned_pdf_hybrid_needs_ocr(make_scanned_pdf) -> None:
 
 def test_parse_pdf_pypdf_fallback(make_single_column_pdf, monkeypatch: pytest.MonkeyPatch) -> None:
     pdf_path = make_single_column_pdf()
-    _block_imports(monkeypatch, {"fitz"})
+    _block_imports(monkeypatch, {"pymupdf", "fitz"})
 
     result = parse_paper.parse_pdf(pdf_path)
     assert result["status"] == "ok"
@@ -153,7 +153,7 @@ def test_parse_pdf_pdftotext_fallback(make_single_column_pdf, make_scanned_pdf, 
     if not shutil.which("pdftotext"):
         pytest.skip("pdftotext CLI not installed")
 
-    _block_imports(monkeypatch, {"fitz", "pypdf", "PyPDF2"})
+    _block_imports(monkeypatch, {"pymupdf", "fitz", "pypdf", "PyPDF2"})
 
     res_ok = parse_paper.parse_pdf(make_single_column_pdf())
     assert res_ok["status"] == "ok"
@@ -175,7 +175,7 @@ def test_parse_pdf_corrupt_reports_parse_error(tmp_path: Path) -> None:
 
 
 def test_parse_pdf_no_parser_available(make_single_column_pdf, monkeypatch: pytest.MonkeyPatch) -> None:
-    _block_imports(monkeypatch, {"fitz", "pypdf", "PyPDF2"})
+    _block_imports(monkeypatch, {"pymupdf", "fitz", "pypdf", "PyPDF2"})
     monkeypatch.setattr(shutil, "which", lambda _: None)
 
     result = parse_paper.parse_pdf(make_single_column_pdf())
@@ -433,7 +433,7 @@ def test_cli_errors_for_missing_directory_and_unsupported(tmp_path: Path, monkey
 
 
 def test_dehyphenate_pdf_text_stitches_broken_words_and_keeps_compounds(tmp_path: Path) -> None:
-    import fitz
+    import pymupdf as fitz
 
     sample = (
         "ProtoType handles active requests and Table 1 summarizes results.\n"
@@ -529,7 +529,7 @@ def test_extract_sections_rejects_lowercase_and_metrics_and_supports_ieee_subhea
 
 def test_extract_notation_table_pdf_docx_tex(tmp_path: Path) -> None:
     import docx
-    import fitz
+    import pymupdf as fitz
 
     # 1. PyMuPDF geometric notation table (and PDF equations remain empty)
     pdf_path = tmp_path / "notation.pdf"
@@ -609,7 +609,7 @@ def test_extract_notation_table_pdf_docx_tex(tmp_path: Path) -> None:
 
 
 def test_extract_booktabs_pdf_tables_algorithms_and_ignore_charts(tmp_path: Path) -> None:
-    import fitz
+    import pymupdf as fitz
 
     pdf_path = tmp_path / "booktabs_and_alg.pdf"
     doc = fitz.open()
@@ -748,7 +748,7 @@ def test_extract_docx_algorithms(tmp_path: Path) -> None:
 
 
 def test_render_figures_flag_dedup_and_default_disabled(tmp_path: Path) -> None:
-    import fitz
+    import pymupdf as fitz
 
     pdf_path = tmp_path / "figs_demo.pdf"
     doc = fitz.open()
@@ -807,7 +807,7 @@ def test_render_figures_flag_dedup_and_default_disabled(tmp_path: Path) -> None:
 
 
 def test_single_column_pdf_centered_title_and_right_aligned_equations_no_scrambling(tmp_path: Path) -> None:
-    import fitz
+    import pymupdf as fitz
 
     pdf_path = tmp_path / "single_col_eq.pdf"
     doc = fitz.open()
@@ -854,7 +854,7 @@ def test_single_column_pdf_centered_title_and_right_aligned_equations_no_scrambl
 
 
 def test_non_booktabs_full_grid_pdf_table_fallback_and_zero_chart_fp(tmp_path: Path) -> None:
-    import fitz
+    import pymupdf as fitz
 
     pdf_path = tmp_path / "grid_table.pdf"
     doc = fitz.open()
