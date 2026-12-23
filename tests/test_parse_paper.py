@@ -263,6 +263,22 @@ def test_parse_docx_corrupt_returns_error(tmp_path: Path) -> None:
     assert "Failed to parse .docx" in result["error"]
 
 
+def test_empty_docx_and_tex_include_error_reason(tmp_path: Path) -> None:
+    import docx
+
+    empty_docx = tmp_path / "empty.docx"
+    docx.Document().save(str(empty_docx))
+    res_docx = parse_paper.parse_docx(empty_docx)
+    assert res_docx["status"] == "error"
+    assert "No readable text" in res_docx["error"]
+
+    empty_tex = tmp_path / "empty.tex"
+    empty_tex.write_text("", encoding="utf-8")
+    res_tex = parse_paper.parse_tex(empty_tex)
+    assert res_tex["status"] == "error"
+    assert "No readable text" in res_tex["error"]
+
+
 # ---------------------------------------------------------------------------
 # Multi-file LaTeX \input / \include resolution tests
 # ---------------------------------------------------------------------------

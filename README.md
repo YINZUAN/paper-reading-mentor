@@ -34,15 +34,18 @@ Clone directly into your workspace or global skills folder:
 
 ```bash
 # Workspace-scoped (Antigravity)
-git clone https://github.com/YINZUAN/paper-reading-mentor.git .agent/skills/paper-reading-mentor
+git clone https://github.com/YINZUAN/paper-reading-mentor.git .agents/skills/paper-reading-mentor
 
-# Or global
-git clone https://github.com/YINZUAN/paper-reading-mentor.git ~/.gemini/antigravity/skills/paper-reading-mentor
+# Global (Antigravity)
+git clone https://github.com/YINZUAN/paper-reading-mentor.git ~/.gemini/config/skills/paper-reading-mentor
+
+# Global (Claude Code)
+git clone https://github.com/YINZUAN/paper-reading-mentor.git ~/.claude/skills/paper-reading-mentor
 ```
 
 ### Option 3: Upload to Gemini Skills UI
 
-Download the repository as a `.zip` archive and upload it via the Skills Manager UI.
+Download `paper-reading-mentor-v2.0.0.zip` from [GitHub Releases](https://github.com/YINZUAN/paper-reading-mentor/releases) (or download the repository archive) and upload it via the Skills Manager UI.
 
 ### Example Prompts
 

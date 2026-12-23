@@ -328,6 +328,21 @@ def test_pass1_number_density_warning_non_blocking(tmp_path: Path, monkeypatch, 
     assert rep_clean["passed"] is True
     assert not any(w["check"] == "pass1_number_density" for w in rep_clean["warnings"])
 
+    # Template quota-reminder blockquote should not consume Pass 1 number quota
+    quoted_guide = clean_guide.replace(
+        "## 1. 三分钟全局地图（4-Question Map）\n",
+        "## 1. 三分钟全局地图（4-Question Map）\n\n"
+        "> 数字配额提醒：本节最多保留 2-3 个量级锚点数字，精确指标与基线对比统一放在第 4 节（Pass 2）。\n\n",
+    ).replace(
+        "- 效果与代价（Table 1）：最终将超时率从约 20%-60% 降至约 1%。",
+        "- 效果与代价（Table 1）：最终将超时率从约 20%-60% 降至约 1%，仅需 2 阶段流水。",
+    )
+    p_quoted = tmp_path / "quoted_pass1.md"
+    p_quoted.write_text(quoted_guide, encoding="utf-8")
+    rep_quoted = validate_guide.validate_guide(p_quoted)
+    assert rep_quoted["passed"] is True
+    assert not any(w["check"] == "pass1_number_density" for w in rep_quoted["warnings"])
+
 
 def test_undefined_frequent_acronyms_warning_and_whitelist(tmp_path: Path, monkeypatch, capsys) -> None:
     # 1. Whitelisted universal acronyms / units repeated many times -> no warning

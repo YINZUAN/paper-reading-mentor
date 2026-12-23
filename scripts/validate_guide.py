@@ -174,6 +174,7 @@ def _extract_pass1_section(text: str) -> str:
 
 def _extract_pass1_numbers(pass1_text: str) -> list[str]:
     cleaned = _CODE_FENCE_RE.sub(" ", pass1_text)
+    cleaned = re.sub(r"(?im)^\s*>\s*(?:数字配额|number\s+quota).*$", " ", cleaned)
     # Remove list numbering prefixes (e.g. "1. ", "2) ")
     cleaned = re.sub(r"(?m)^\s*(?:\d+[\.)]|\(\d+\))\s+", "", cleaned)
     # Remove grounding anchors (including slash continuations like "Section 1 / 2")

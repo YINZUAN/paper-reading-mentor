@@ -1713,8 +1713,9 @@ def parse_docx(file_path: Path) -> dict[str, Any]:
     if abs_match:
         abstract = clean_whitespace(abs_match.group(1))
 
-    return {
-        "status": "ok" if full_text.strip() else "error",
+    docx_has_text = bool(full_text.strip())
+    docx_res = {
+        "status": "ok" if docx_has_text else "error",
         "format": "docx",
         "extractor": extractor,
         "file_name": file_path.name,
@@ -1733,6 +1734,9 @@ def parse_docx(file_path: Path) -> dict[str, Any]:
         "missing_includes": [],
         "full_text": full_text,
     }
+    if not docx_has_text:
+        docx_res["error"] = "No readable text found in DOCX file."
+    return docx_res
 
 
 def strip_tex_comments(tex: str) -> str:
@@ -1934,8 +1938,9 @@ def parse_tex(file_path: Path) -> dict[str, Any]:
     body = body_match.group(1) if body_match else merged
     full_text = clean_whitespace(body)
 
-    return {
-        "status": "ok" if full_text else "error",
+    tex_has_text = bool(full_text.strip())
+    tex_res = {
+        "status": "ok" if tex_has_text else "error",
         "format": "tex",
         "extractor": "regex-latex-parser",
         "file_name": file_path.name,
@@ -1954,6 +1959,9 @@ def parse_tex(file_path: Path) -> dict[str, Any]:
         "missing_includes": missing,
         "full_text": full_text,
     }
+    if not tex_has_text:
+        tex_res["error"] = "No readable text found in LaTeX file."
+    return tex_res
 
 
 def main() -> int:
