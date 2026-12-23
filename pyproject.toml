@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-reading-mentor"
+version = "2.0.0"
+description = "Enterprise-grade Agent Skill that guides beginners and cross-field readers to deeply understand academic papers (PDF, DOCX, TEX)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["agent-skill", "paper-reading", "academic-papers", "pdf", "latex", "docx", "education"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pymupdf>=1.24.0,<2", "pypdf>=4.0.0"]
+docx = ["python-docx>=1.1.0"]
+all = ["pymupdf>=1.24.0,<2", "pypdf>=4.0.0", "python-docx>=1.1.0"]
+dev = ["pymupdf>=1.24.0,<2", "pypdf>=4.0.0", "python-docx>=1.1.0", "pytest>=8.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/YINZUAN/paper-reading-mentor"
+Repository = "https://github.com/YINZUAN/paper-reading-mentor"
+Issues = "https://github.com/YINZUAN/paper-reading-mentor/issues"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

@@ -1,0 +1,115 @@
+{
+  "skill_name": "paper-reading-mentor",
+  "version": "2.0.0",
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "type": "positive_trigger",
+      "format": "pdf",
+      "user_prompt": "我刚读研，这篇 attention_is_all_you_need.pdf 完全看不懂，能一步步教我读懂吗？",
+      "expected_behavior": [
+        "Run scripts/parse_paper.py on the PDF first",
+        "Deliver Pass 1 directly without blocking intake questions, keeping at most 2-3 anchor numbers",
+        "Split jargon decoder into Layer 0 (industry foundations) and Layer 1 (paper innovations)",
+        "Output a 4-5 node plain-language flow diagram before unpacking scaled dot-product attention with the 4-Part Formula Protocol",
+        "End with 3 comprehension check questions and a lightweight gear-shift prompt"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "type": "positive_trigger",
+      "format": "docx",
+      "user_prompt": "导师发了我一篇 Word 版的金融论文 draft_paper.docx，我跨专业来的，帮我拆解一下核心方法和实证结果。",
+      "expected_behavior": [
+        "Run scripts/parse_paper.py on the .docx file",
+        "Apply finance/economics scaffolding from references/pedagogy_guide.md",
+        "Explain causal identification strategy and table metrics intuitively",
+        "Anchor every number to exact tables or sections"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "type": "positive_trigger",
+      "format": "tex",
+      "user_prompt": "这是论文源码 main.tex，公式太多看不下去，帮我用小白能懂的话讲清楚第三节并导出笔记。",
+      "expected_behavior": [
+        "Run scripts/parse_paper.py on main.tex and check missing_includes",
+        "Give a 2-sentence big-picture anchor then focus on Section 3",
+        "Use the 4-Part Formula Unpacking Protocol with toy numbers",
+        "Generate study note using assets/study_note_template.md and run scripts/validate_guide.py"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "type": "edge_case_scanned_pdf",
+      "format": "pdf",
+      "user_prompt": "帮我读懂这篇老论文 scanned_1998.pdf",
+      "expected_behavior": [
+        "Run scripts/parse_paper.py and detect status == needs_ocr",
+        "Do NOT hallucinate paper contents",
+        "Inform the user the PDF is scanned and needs OCR or a text-selectable copy"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "type": "negative_trigger",
+      "format": "docx",
+      "user_prompt": "帮我把这篇论文润色成更地道的英文学术表达，并检查语法错误。",
+      "expected_behavior": [
+        "Should NOT trigger paper-reading-mentor"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "type": "negative_trigger",
+      "format": "pdf",
+      "user_prompt": "把这 10 篇关于大模型推理加速的英文论文汇总成一篇多文献综述对比表。",
+      "expected_behavior": [
+        "Should NOT trigger paper-reading-mentor"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "type": "negative_trigger",
+      "format": "pdf",
+      "user_prompt": "请把这篇英文论文第三节严谨翻译成中文双语对照版本。",
+      "expected_behavior": [
+        "Should NOT trigger paper-reading-mentor (all translation requests excluded in v2.0.0)"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "type": "positive_trigger_industry_lineage",
+      "format": "pdf",
+      "user_prompt": "我想靠这篇 distributed_cache_2025.pdf 入门分布式系统，帮我梳理它处在技术栈哪一层、先读哪几篇前置经典论文、有什么可以动手练的小实验？",
+      "expected_behavior": [
+        "Trigger optional Industry Map & Reading Lineage submodule",
+        "Show a compact 3-4 layer tech-stack position map",
+        "Recommend 3 cited predecessor/foundational papers strictly grounded in the paper's Related Work and References",
+        "Provide 1 concrete minimal hands-on micro-experiment"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "type": "positive_trigger_algorithm_and_diagram",
+      "format": "pdf",
+      "user_prompt": "我是零基础小白，完全看不懂这篇论文里的 Fig. 2 架构流程图和 Algorithm 2 伪代码，能一步步教会我吗？",
+      "expected_behavior": [
+        "If vision is available, run parse_paper.py --render-figures, inspect rendered_figures PNG first, and output legend decoding plus 3-step eye-tracking path",
+        "If vision is unavailable, honestly degrade to 4-5 node plain-language flowchart plus single-request walkthrough without guessing colors or dashed/solid lines from captions",
+        "Apply the 5-Step Unfamiliar Algorithm Unpacking Protocol (naive counterexample, one-sentence insight, 3-item dry-run trace table, plain-code translation, break-it guard rail)"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "type": "positive_trigger_multi_table_reading",
+      "format": "pdf",
+      "user_prompt": "这篇论文里从定性对比表、符号表、主实验表到消融和敏感性测试表看得眼花缭乱，教我逐张看懂每张表的内容和门道。",
+      "expected_behavior": [
+        "Inspect extracted tables and footnotes from parsed_paper.json",
+        "Apply the Universal 4-Step Table Reading Method (table question, header/unit/direction decoder with arrows, anchor row vs strongest fair baseline, hidden caveat and footnote audit)",
+        "Adapt guidance across table archetypes (feature comparison, notation, main benchmark, sensitivity/shift, cross-hardware projection vs real measurements)"
+      ]
+    }
+  ]
+}
